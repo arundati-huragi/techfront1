@@ -75,7 +75,7 @@
   }
   
   .badge-new {
-    background: linear-gradient(45deg, #667eea, #764ba2);
+    background: linear-gradient(45deg, #667eea, #24aeee);
     color: white;
   }
   
@@ -96,12 +96,9 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  
-  .product-card:hover .product-actions {
     opacity: 1;
+    transition: opacity 0.3s ease;
+    z-index: 20;
   }
   
   .action-btn {
@@ -265,7 +262,7 @@
   }
 
   #loginModal .btn-primary:hover {
-    background: linear-gradient(45deg, #764ba2, #667eea);
+    background: linear-gradient(45deg, #764ba2, #7366ea);
   }
 
   #loginModal .text-center p {
@@ -281,6 +278,27 @@
   #loginModal .text-center a:hover {
     text-decoration: underline;
   }
+
+  /* Target the wishlist button */
+.wishlist-btn {
+  background-color: whitesmoke; /* Default state */
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+/* On hover, change to plain grey */
+.wishlist-btn:hover {
+  background-color: #e0e0e0; /* Light grey */
+  cursor: pointer;
+}
+
+/* Optional: Remove focus outline (for cleaner look, but ensure accessibility) */
+.wishlist-btn:focus {
+  outline: none;
+}
+
 </style>
 </head>
 <body>
@@ -308,6 +326,7 @@
         </li>
       </ul>
       <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link d-flex align-items-center" href="#" onclick="showSection('wishlist')">Wishlist <i class="fas fa-heart ms-1"></i></a></li>
         <li class="nav-item"><a class="nav-link d-flex align-items-center" href="#" onclick="showSection('cart')">Cart <i class="fas fa-shopping-cart ms-1"></i><span id="cart-count-badge" class="badge bg-danger ms-1" style="display:none; font-size:0.75rem; min-width:18px; height:18px; line-height:18px; border-radius:50%; text-align:center;">0</span></a></li>
       </ul>
     </div>
@@ -345,7 +364,7 @@
             <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=300&fit=crop" class="card-img-top" alt="MacBook Pro" style="height: 200px; object-fit: cover;">
             <div class="card-body text-center">
             <h5 class="card-title">MacBook Pro</h5>
-            <p class="text-primary fw-bold h4">$2499</p>
+            <p class="text-primary fw-bold h4">₹2499</p>
             <button class="btn btn-outline-primary" onclick="showProductDetails(2)">View Details</button>
             </div>
           </div>
@@ -355,7 +374,7 @@
             <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=300&fit=crop" class="card-img-top" alt="iPhone 15 Pro" style="height: 200px; object-fit: cover;">
             <div class="card-body text-center">
             <h5 class="card-title">iPhone 15 Pro</h5>
-            <p class="text-primary fw-bold h4">$999</p>
+            <p class="text-primary fw-bold h4">₹999</p>
             <button class="btn btn-outline-primary" onclick="showProductDetails(1)">View Details</button>
             </div>
           </div>
@@ -365,7 +384,7 @@
             <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" class="card-img-top" alt="Sony Headphones" style="height: 200px; object-fit: cover;">
             <div class="card-body text-center">
               <h5 class="card-title">Sony WH-1000XM5</h5>
-              <p class="text-primary fw-bold h4">$349</p>
+              <p class="text-primary fw-bold h4">₹349</p>
               <button class="btn btn-outline-primary" onclick="showProductDetails(5)">View Details</button>
             </div>
           </div>
@@ -420,19 +439,61 @@
   </div>
 </section>
 
+<section id="wishlist-section" class="section">
+  <div class="container py-5">
+    <h2 class="mb-4">Your Wishlist</h2>
+    <div id="wishlist-items">
+      <div class="text-center py-5">
+        <i class="fas fa-heart fa-3x text-muted mb-3"></i>
+        <h4>Your wishlist is empty</h4>
+        <button class="btn btn-primary" onclick="showSection('products')">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <script>
   const products = [
-    { id: 1, name: "iPhone 15 Pro", price: 999, rating: 4.8, category: "Smartphones", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=300&fit=crop", description: "Latest iPhone with advanced camera" },
+{ id: 1, name: "iPhone 15 Plus", price: 999, rating: 4.8, category: "Smartphones", image: "https://m.media-amazon.com/images/I/71d7rfSl0wL._SX425_.jpg", description: "Latest iPhone with advanced camera" },
     { id: 2, name: "MacBook Pro", price: 2499, rating: 4.9, category: "Laptops", image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=300&fit=crop", description: "Powerful laptop for professionals" },
     { id: 3, name: "Samsung Galaxy S23", price: 799, category: "Smartphones", image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=300&fit=crop", rating: 4.7, description: "Android flagship with excellent camera system", inStock: true },
-    { id: 4, name: "Samsung Galaxy Watch", price: 299, category: "Wearables", image: "https://www.bhphotovideo.com/images/images2500x2500/samsung_sm_r835usdaxar_galaxy_watch_active2_lte_1491584.jpg", rating: 4.6, description: "Advanced smartwatch with health monitoring", width:"100",innerHeight:"100",inStock: true },
+    { id: 4, name: "Samsung Galaxy Watch", price: 299, category: "Wearables", image: "https://www.bhphotovideo.com/images/images2500x2500/samsung_sm_r835usdaxar_galaxy_watch_active2_lte_1491584.jpg", rating: 4.6, description: "Advanced smartwatch with health monitoring", inStock: true },
     { id: 5, name: "Sony WH-1000XM5", price: 349, category: "Audio", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop", rating: 4.8, description: "Industry-leading noise canceling headphones", inStock: true },
     { id: 6, name: "Dell XPS 13", price: 1299, category: "Laptops", image: "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=400&h=300&fit=crop", rating: 4.5, description: "Ultra-thin laptop with stunning display", inStock: true },
-    { id: 7, name: "iPad Pro", price: 1099, category: "Tablets", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=300&fit=crop", rating: 4.7, description: "Professional tablet with M2 chip", inStock: true },       
-    { id: 8, name: "Apple Watch series 9", price: 399, rating: 4.7, category: "Wearables", image: "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6574/6574321_sd.jpg", description: "Smart watch for fitness tracking" ,width:"100",innerHeight:"100"}
-  ];
+    { id: 7, name: "iPad Pro", price: 1099, category: "Tablets", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=300&fit=crop", rating: 4.7, description: "Professional tablet with M2 chip", inStock: true },
+    { id: 8, name: "Apple Watch series 9", price: 399, rating: 4.7, category: "Wearables", image: "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6574/6574321_sd.jpg", description: "Smart watch for fitness tracking" },
+    { id: 9, name: "Arduino Uno R3", price: 75, category: "Microcontrollers", image: "https://store-usa.arduino.cc/cdn/shop/files/A000066_03.front_863x647.jpg?v=1727102657", rating: 4.6, description: "Popular microcontroller board for electronics projects", inStock: true },
+    { id: 10, name: "Logitech MX Master 3 Mouse", price: 75, category: "Accessories", image: "https://cdn11.bigcommerce.com/s-ms4wz8cgi2/images/stencil/1280x1280/products/33518/18311/910-006574__45844.1695263926.jpg?c=1?imbypass=on", rating: 4.6, description: "Ergonomic wireless mouse for productivity", inStock: true },
+    { id: 11, name: "Raspberry Pi 4 Model B", price: 75, category: "Microcontrollers", image: "https://liliputing.com/wp-content/uploads/2022/12/cool-pi-4_05.jpg", rating: 4.6, description: "Powerful mini computer for learning and projects", inStock: true },
+    { id: 12, name: "Samsung Galaxy Tab S9 FE", price: 175, category: "Tablets", image: "https://m.media-amazon.com/images/I/61gVQJ5Yy0L._SL1500_.jpg", rating: 4.6, description: "Affordable tablet with S Pen support", inStock: true },
+    { id: 13, name: "Portronics Bridge Y USB 3.0 to Type C", price: 75, category: "OTG Adapters", image: "https://m.media-amazon.com/images/I/616jdfyhw8L._SL1500_.jpg", rating: 4.6, description: "OTG (On-the-Go) Functionality: Transform your Type C mobile device into a host computer.", inStock: true },
+    { id: 14, name: "HONOR Pad X8a", price: 75, category: "Tablets", image: "https://m.media-amazon.com/images/I/61a-HHMKFnL._SL1500_.jpg", rating: 4.6, description: "Budget-friendly tablet for entertainment", inStock: true },
+    { id: 15, name: "Lenovo Idea Tab Pro with Pen Plus", price: 75, category: "Tablets", image: "https://m.media-amazon.com/images/I/71+IIjxsVsL._SL1080_.jpg", rating: 4.6, description: "Stylish tablet with stylus support", inStock: true },
+    { id: 16, name: "Redmi A4 5G", price: 8999, rating: 4.8, category: "Smartphones", image: "https://m.media-amazon.com/images/I/81BGKLI+cWL._SX569_.jpg", description: "Affordable 5G smartphone with good performance" },
+    { id: 17, name: "realme NARZO 80x 5G", price: 12999, rating: 4.8, category: "Smartphones", image: "https://m.media-amazon.com/images/I/711hIcPoVUL._SX425_.jpg", description: "Gaming-focused 5G smartphone" },
+    { id: 18, name: "Vivo V50 5G", price: 34999, rating: 4.8, category: "Smartphones", image: "https://m.media-amazon.com/images/I/71m7OmKyA5L._SX425_.jpg", description: "Premium 5G smartphone with advanced camera" },
+    { id: 19, name: "OnePlus 13R", price: 42999, rating: 4.8, category: "Smartphones", image: "https://m.media-amazon.com/images/I/61muVCIy-uL._SX425_.jpg", description: "Fast-charging 5G smartphone" },
+    { id: 20, name: "Samsung Galaxy S25 Ultra 5G AI Smartphone", price: 999, rating: 4.8, category: "Smartphones", image: "https://m.media-amazon.com/images/I/71uqj6BKnRL._SX569_.jpg", description: "AI-powered flagship smartphone" },
+    { id: 21, name: "iPhone 16 Pro", price: 999, rating: 4.8, category: "Smartphones", image: "https://m.media-amazon.com/images/I/31TEA0qrUBL._SY445_SX342_QL70_FMwebp_.jpg", description: "Latest iPhone with advanced features" },
+    { id: 31, name: "Samsung Galaxy Z Fold5", price: 1799, rating: 4.6, category: "Smartphones", image: "https://m.media-amazon.com/images/I/71V--WZVUIL._SX679_.jpg", description: "Foldable smartphone with immersive display" },
+    { id: 32, name: "Google Pixel 8 Pro", price: 999, rating: 4.7, category: "Smartphones", image: "https://m.media-amazon.com/images/I/71HX1fBb2HL._SX679_.jpg", description: "Flagship Google phone with AI-powered camera" },
+    { id: 33, name: "ASUS ROG Zephyrus G16", price: 1899, rating: 4.8, category: "Laptops", image: "https://m.media-amazon.com/images/I/71a9mQwF9WL._SX679_.jpg", description: "High-performance gaming laptop with RTX graphics" },
+    { id: 34, name: "HP Spectre x360", price: 1499, rating: 4.5, category: "Laptops", image: "https://m.media-amazon.com/images/I/71RcoKCBn9L._SX679_.jpg", description: "Convertible 2-in-1 premium Windows laptop" },
+    { id: 35, name: "Bose QuietComfort Ultra", price: 429, rating: 4.7, category: "Headphones", image: "https://m.media-amazon.com/images/I/61B3xVqIFeL._SX679_.jpg", description: "Wireless headphones with advanced noise cancellation" },
+    { id: 36, name: "Nothing Ear (2)", price: 149, rating: 4.4, category: "Earbuds", image: "https://m.media-amazon.com/images/I/61VjwDp6H8L._SX679_.jpg", description: "Transparent design wireless earbuds with ANC" },
+    { id: 37, name: "Sony WF-1000XM5", price: 299, rating: 4.8, category: "Earbuds", image: "https://m.media-amazon.com/images/I/61TuZt4t-hL._SX679_.jpg", description: "Premium earbuds with immersive sound" },
+    { id: 38, name: "Samsung Neo QLED 65 Inch TV", price: 2299, rating: 4.9, category: "Television", image: "https://m.media-amazon.com/images/I/81qsPgmvh6L._SX679_.jpg", description: "4K QLED TV with HDR10+ and smart features" },
+    { id: 39, name: "Sony PlayStation 5", price: 499, rating: 4.9, category: "Gaming Console", image: "https://m.media-amazon.com/images/I/61SUj2aKoEL._SX679_.jpg", description: "Next-gen gaming console with immersive gameplay" },
+    { id: 40, name: "Xbox Series X", price: 499, rating: 4.8, category: "Gaming Console", image: "https://m.media-amazon.com/images/I/71NBQ2a52CL._SX679_.jpg", description: "Powerful console for 4K gaming experience" },
+    { id: 41, name: "GoPro Hero 12 Black", price: 399, rating: 4.7, category: "Cameras", image: "https://m.media-amazon.com/images/I/71M6VxFhJcL._SX679_.jpg", description: "Action camera with 5.3K video recording" },
+    { id: 42, name: "DJI Mini 4 Pro Drone", price: 1099, rating: 4.8, category: "Drones", image: "https://m.media-amazon.com/images/I/71g1+5p8qPL._SX679_.jpg", description: "Compact drone with 4K HDR video recording" },
+    { id: 43, name: "Kindle Paperwhite (11th Gen)", price: 149, rating: 4.7, category: "E-Readers", image: "https://m.media-amazon.com/images/I/61N2kRJm7FL._SX679_.jpg", description: "Waterproof e-reader with adjustable warm light" },
+    { id: 44, name: "Anker PowerCore 20,000mAh", price: 69, rating: 4.6, category: "Accessories", image: "https://m.media-amazon.com/images/I/71U6dJjaYKL._SX679_.jpg", description: "High-capacity fast-charging power bank" },
+    { id: 45, name: "Samsung Odyssey G9 Monitor", price: 1499, rating: 4.8, category: "Monitors", image: "https://m.media-amazon.com/images/I/71MlcO29QOL._SX679_.jpg", description: "49-inch curved QLED gaming monitor" }
+    ];
 
   let cart = [];
+  let wishlist = [];
   let isLoggedIn = false;
 
   function showSection(sectionId) {
@@ -440,6 +501,7 @@
     document.getElementById(sectionId + '-section').classList.add('active');
     if (sectionId === 'products') loadProducts();
     else if (sectionId === 'cart') loadCart();
+    else if (sectionId === 'wishlist') loadWishlist();
     else if (sectionId === 'categories') loadCategories();
   }
 
@@ -488,13 +550,19 @@
         badgeText = 'Featured';
       }
       
+      
+
+
+
+
+
       card.innerHTML = `
         <div class="card product-card h-100">
           ${badgeText ? `<span class="product-badge ${badgeClass}">${badgeText}</span>` : ''}
           
           <div class="product-actions">
-            <button class="action-btn" title="Add to Wishlist">
-              <i class="fas fa-heart"></i>
+            <button class="action-btn wishlist-btn" title="Add to Wishlist" data-product-id="${product.id}" onclick="addToWishlist(${product.id}); event.stopPropagation();">
+              <i class="fas fa-heart ${wishlist.some(item => item.id === product.id) ? 'text-danger' : ''}"></i>
             </button>
             <button class="action-btn" title="Quick View" onclick="showProductDetails(${product.id})">
               <i class="fas fa-eye"></i>
@@ -508,7 +576,7 @@
             <div class="rating-stars mb-2">${renderStarRating(product.rating)}</div>
             <p class="card-text text-muted mb-3">${product.description}</p>
             <div class="d-flex justify-content-between align-items-center">
-              <span class="product-price">$${product.price}</span>
+              <span class="product-price">₹${product.price}</span>
               <span class="badge bg-light text-dark">${product.category}</span>
             </div>
             <div class="d-grid gap-2 mt-3">
@@ -534,19 +602,19 @@
         <div class="modal-dialog modal-lg modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="productDetailModalLabel">${product.name}</h5>
+              <h5 class="modal-title" id="productDetailModalLabel">₹{product.name}</h5>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <img src="${product.image}" alt="${product.name}" class="img-fluid mb-3" />
-              <p><strong>Category:</strong> ${product.category}</p>
-              <p><strong>Description:</strong> ${product.description}</p>
-              <p><strong>Rating:</strong> ${renderStarRating(product.rating)}</p>
-              <p><strong>Price:</strong> $${product.price}</p>
+              <img src="₹{product.image}" alt="₹{product.name}" class="img-fluid mb-3" />
+              <p><strong>Category:</strong> ₹{product.category}</p>
+              <p><strong>Description:</strong> ₹{product.description}</p>
+              <p><strong>Rating:</strong> ₹{renderStarRating(product.rating)}</p>
+              <p><strong>Price:</strong> ₹₹{product.price}</p>
             </div>
             <div class="modal-footer">
-<button type="button" class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
-              <button type="button" class="btn btn-success" onclick="buyNow(${product.id})" data-bs-dismiss="modal">Buy Now</button>
+<button type="button" class="btn btn-primary" onclick="addToCart(₹{product.id})">Add to Cart</button>
+              <button type="button" class="btn btn-success" onclick="buyNow(₹{product.id})" data-bs-dismiss="modal">Buy Now</button>
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             </div>
           </div>
@@ -568,14 +636,112 @@
       loginModal.show();
       return;
     }
-    
+
     const product = products.find(p => p.id === productId);
     if (!product) return;
     const existing = cart.find(item => item.id === productId);
     if (existing) existing.quantity++;
     else cart.push({...product, quantity: 1});
-    showToast(`${product.name} added to cart!`);
+    showToast(`₹{product.name} added to cart!`);
     updateCartCount();
+  }
+
+  function addToWishlist(productId) {
+    if (!isLoggedIn) {
+      showToast('Please login to add items to wishlist');
+      const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+      loginModal.show();
+      return;
+    }
+
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    const existingIndex = wishlist.findIndex(item => item.id === productId);
+    if (existingIndex !== -1) {
+      // Item already in wishlist, remove it
+      wishlist.splice(existingIndex, 1);
+      showToast(`₹{product.name} removed from wishlist!`);
+      // Update heart icon to remove red color
+      const btn = document.querySelector(`.wishlist-btn[data-product-id="₹{productId}"]`);
+      if (btn) {
+        const icon = btn.querySelector('i');
+        if (icon) icon.classList.remove('text-danger');
+      }
+      // Refresh wishlist display if currently viewing wishlist section
+      if (document.getElementById('wishlist-section').classList.contains('active')) {
+        loadWishlist();
+      }
+      return;
+    }
+    wishlist.push({...product});
+    showToast(`₹{product.name} added to wishlist!`);
+    // Update heart icon to red
+    const btn = document.querySelector(`.wishlist-btn[data-product-id="₹{productId}"]`);
+    if (btn) {
+      const icon = btn.querySelector('i');
+      if (icon) icon.classList.add('text-danger');
+    }
+    // Refresh wishlist display if currently viewing wishlist section
+    if (document.getElementById('wishlist-section').classList.contains('active')) {
+      loadWishlist();
+    }
+    // Removed automatic navigation to wishlist tab after adding item
+    // showSection('wishlist');
+  }
+
+  function loadWishlist() {
+    const container = document.getElementById('wishlist-items');
+    if (wishlist.length === 0) {
+      container.innerHTML = `
+        <div class="text-center py-5">
+          <i class="fas fa-heart fa-3x text-muted mb-3"></i>
+          <h4>Your wishlist is empty</h4>
+          <button class="btn btn-primary" onclick="showSection('products')">Continue Shopping</button>
+        </div>
+      `;
+      return;
+    }
+    let html = '';
+    wishlist.forEach((item, idx) => {
+      html += `
+        <div class="card cart-item mb-3">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-md-2"><img src="₹{item.image}" alt="₹{item.name}" class="img-fluid rounded" /></div>
+              <div class="col-md-4">
+                <h5>₹{item.name}</h5>
+                <p class="text-muted">₹{item.description}</p>
+              </div>
+              <div class="col-md-2"><p class="h5">₹₹{item.price}</p></div>
+              <div class="col-md-2">
+                <button class="btn btn-primary" onclick="addToCart(₹{item.id})">
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+              </div>
+              <div class="col-md-2">
+                <button class="btn btn-outline-danger" onclick="removeFromWishlist(₹{idx})">
+                  <i class="fas fa-trash me-2"></i>Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  function removeFromWishlist(index) {
+    const removedItem = wishlist[index];
+    wishlist.splice(index, 1);
+    // Update heart icon to remove red color
+    const btn = document.querySelector(`.wishlist-btn[data-product-id="₹{removedItem.id}"]`);
+    if (btn) {
+      const icon = btn.querySelector('i');
+      if (icon) icon.classList.remove('text-danger');
+    }
+    loadWishlist();
+    showToast('Item removed from wishlist!');
   }
 
   function loadCart() {
@@ -599,16 +765,16 @@
         <div class="card cart-item mb-3">
           <div class="card-body">
             <div class="row align-items-center">
-              <div class="col-md-2"><img src="${item.image}" alt="${item.name}" class="img-fluid rounded" /></div>
+              <div class="col-md-2"><img src="₹{item.image}" alt="₹{item.name}" class="img-fluid rounded" /></div>
               <div class="col-md-4">
-                <h5>${item.name}</h5>
-                <p class="text-muted">${item.description}</p>
+                <h5>₹{item.name}</h5>
+                <p class="text-muted">₹{item.description}</p>
               </div>
-              <div class="col-md-2"><p class="h5">$${item.price}</p></div>
+              <div class="col-md-2"><p class="h5">₹₹{item.price}</p></div>
               <div class="col-md-2">
-                <input type="number" class="form-control quantity-input" data-index="${idx}" value="${item.quantity}" min="1" />
+                <input type="number" class="form-control quantity-input" data-index="₹{idx}" value="₹{item.quantity}" min="1" />
               </div>
-              <div class="col-md-2"><p class="h5 item-total" id="item-total-${idx}">$${itemTotal.toFixed(2)}</p></div>
+              <div class="col-md-2"><p class="h5 item-total" id="item-total-₹{idx}">₹₹{itemTotal.toFixed(2)}</p></div>
             </div>
           </div>
         </div>
@@ -617,7 +783,7 @@
     html += `
       <div class="card">
         <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <h4>Total: $<span id="cart-total">${total.toFixed(2)}</span></h4>
+          <h4>Total: ₹<span id="cart-total">₹{total.toFixed(2)}</span></h4>
           <button class="btn btn-primary btn-lg me-2">Checkout</button>
           <button class="btn btn-success btn-lg" id="buy-now-btn">Buy Now</button>
         </div>
@@ -644,8 +810,8 @@
     cart.forEach((item, idx) => {
       const itemTotal = item.price * item.quantity;
       total += itemTotal;
-      const elem = document.getElementById(`item-total-${idx}`);
-      if (elem) elem.textContent = `$${itemTotal.toFixed(2)}`;
+      const elem = document.getElementById(`item-total-₹{idx}`);
+      if (elem) elem.textContent = `₹₹{itemTotal.toFixed(2)}`;
     });
     const totalElem = document.getElementById('cart-total');
     if (totalElem) totalElem.textContent = total.toFixed(2);
@@ -692,7 +858,7 @@
     toast.ariaAtomic = 'true';
     toast.innerHTML = `
       <div class="d-flex">
-        <div class="toast-body">${message}</div>
+        <div class="toast-body">₹{message}</div>
         <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Close"></button>
       </div>
     `;
@@ -714,7 +880,7 @@
     const categories = [...new Set(products.map(p => p.category))];
     categories.forEach(category => {
       const li = document.createElement('li');
-      li.innerHTML = `<a class="dropdown-item" href="#" onclick="selectCategory('${category}')">${category}</a>`;
+      li.innerHTML = `<a class="dropdown-item" href="#" onclick="selectCategory('₹{category}')">₹{category}</a>`;
       dropdownMenu.appendChild(li);
     });
   }

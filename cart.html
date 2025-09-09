@@ -95,24 +95,24 @@
                         
                         <div class="d-flex justify-content-between mb-2">
                             <span>Subtotal:</span>
-                            <span id="subtotal">$0.00</span>
+                            <span id="subtotal">₹0.00</span>
                         </div>
                         
                         <div class="d-flex justify-content-between mb-2">
                             <span>Shipping:</span>
-                            <span id="shipping">$0.00</span>
+                            <span id="shipping">₹0.00</span>
                         </div>
                         
                         <div class="d-flex justify-content-between mb-2">
                             <span>Tax:</span>
-                            <span id="tax">$0.00</span>
+                            <span id="tax">₹0.00</span>
                         </div>
                         
                         <hr>
                         
                         <div class="d-flex justify-content-between mb-4">
                             <strong>Total:</strong>
-                            <strong id="total">$0.00</strong>
+                            <strong id="total">₹0.00</strong>
                         </div>
                         
                         <button class="btn btn-primary w-100 mb-3" id="checkout-btn" disabled>
@@ -164,28 +164,28 @@
                 <div class="card-body">
                     <div class="row align-items-center">
                         <div class="col-md-2">
-                            <img src="${item.image}" alt="${item.name}" class="img-fluid rounded" style="height: 80px; object-fit: cover;">
+                            <img src="₹{item.image}" alt="₹{item.name}" class="img-fluid rounded" style="height: 80px; object-fit: cover;">
                         </div>
                         <div class="col-md-4">
-                            <h6 class="card-title">${item.name}</h6>
-                            <p class="text-muted small">${item.category}</p>
+                            <h6 class="card-title">₹{item.name}</h6>
+                            <p class="text-muted small">₹{item.category}</p>
                         </div>
                         <div class="col-md-3">
                             <div class="quantity-controls">
-                                <button class="btn btn-sm btn-outline-secondary quantity-btn" onclick="updateQuantity(${item.id}, -1)">
+                                <button class="btn btn-sm btn-outline-secondary quantity-btn" onclick="updateQuantity(₹{item.id}, -1)">
                                     <i class="fas fa-minus"></i>
                                 </button>
-                                <span class="mx-2">${item.quantity}</span>
-                                <button class="btn btn-sm btn-outline-secondary quantity-btn" onclick="updateQuantity(${item.id}, 1)">
+                                <span class="mx-2">₹{item.quantity}</span>
+                                <button class="btn btn-sm btn-outline-secondary quantity-btn" onclick="updateQuantity(₹{item.id}, 1)">
                                     <i class="fas fa-plus"></i>
                                 </button>
                             </div>
                         </div>
                         <div class="col-md-2">
-                            <strong>$${(item.price * item.quantity).toFixed(2)}</strong>
+                            <strong>₹₹{(item.price * item.quantity).toFixed(2)}</strong>
                         </div>
                         <div class="col-md-1">
-                            <button class="btn btn-sm btn-danger" onclick="removeFromCart(${item.id})">
+                            <button class="btn btn-sm btn-danger" onclick="removeFromCart(₹{item.id})">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -225,10 +225,10 @@
             const tax = subtotal * 0.08; // 8% tax
             const total = subtotal + shipping + tax;
             
-            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
-            document.getElementById('shipping').textContent = `$${shipping.toFixed(2)}`;
-            document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
-            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+            document.getElementById('subtotal').textContent = `₹₹{subtotal.toFixed(2)}`;
+            document.getElementById('shipping').textContent = `₹₹{shipping.toFixed(2)}`;
+            document.getElementById('tax').textContent = `₹₹{tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `₹₹{total.toFixed(2)}`;
             
             document.getElementById('checkout-btn').disabled = cart.length === 0;
         }

@@ -239,23 +239,23 @@
             // Update page content
             document.getElementById('product-name').textContent = currentProduct.name;
             document.getElementById('product-category').textContent = currentProduct.category;
-            document.getElementById('product-price').textContent = `$${currentProduct.price}`;
+            document.getElementById('product-price').textContent = `₹₹{currentProduct.price}`;
             document.getElementById('product-description').textContent = currentProduct.description;
             document.getElementById('full-description').innerHTML = currentProduct.fullDescription;
             
             // Update rating
             document.getElementById('product-rating').innerHTML = generateStarRating(currentProduct.rating);
-            document.getElementById('review-count').textContent = `${currentProduct.reviews} reviews`;
+            document.getElementById('review-count').textContent = `₹{currentProduct.reviews} reviews`;
             
             // Update stock status
             document.getElementById('stock-status').textContent = currentProduct.inStock ? 'In Stock' : 'Out of Stock';
             document.getElementById('stock-status').className = currentProduct.inStock ? 'badge bg-success' : 'badge bg-danger';
-            document.getElementById('stock-quantity').textContent = currentProduct.inStock ? `${currentProduct.stockQuantity}+ available` : '';
+            document.getElementById('stock-quantity').textContent = currentProduct.inStock ? `₹{currentProduct.stockQuantity}+ available` : '';
             
             // Update images
             document.getElementById('main-image').src = currentProduct.images[0];
             currentProduct.images.forEach((img, index) => {
-                const thumb = document.getElementById(`thumb-${index + 1}`);
+                const thumb = document.getElementById(`thumb-₹{index + 1}`);
                 if (thumb) {
                     thumb.src = img;
                 }
@@ -342,7 +342,7 @@
             localStorage.setItem('cart', JSON.stringify(cart));
             updateCartCount();
             
-            alert(`${currentProduct.name} added to cart!`);
+            alert(`₹{currentProduct.name} added to cart!`);
         });
         
         function updateCartCount() {
